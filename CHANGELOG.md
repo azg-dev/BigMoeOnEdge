@@ -29,7 +29,8 @@ Semantic Versioning.
   from one record and cards from others, sized to the ones asked about; llama.cpp's own capacity
   fitter places the real model, from a header-only shell of its file (`tools/planlab/gguf_shell.py`,
   a few MB for a 125 GB model), on simulated ggml devices of those sizes, and the rules plan on the
-  result, which is a plan record like any other. Rebuilt from their own records, the rented 24 GB
+  result, which is a plan record like any other. A card can be given memory something else holds on
+  it (`in_use=`), to plan for a card that also drives a display. Rebuilt from their own records, the rented 24 GB
   and 32 GB cards get the plan they recorded, within 130 MiB of the real placement; DeepSeek V4 is
   placed with fewer layers than a real card takes, which the tool detects and says. `bmoe-planlab
   speed` adds a decode estimate for plans the cost model does not price (a card holding the dense

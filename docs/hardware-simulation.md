@@ -37,6 +37,7 @@ ram=32G                      # available=29G: what the engine may hold (default:
 cpu=ryzen7-7700              # or cpu=custom cores=16 ghz=4.8 membw=83.2 core=zen4 simd=avx512
 storage=3.5                  # GB/s, the drive's sequential read
 gpu=rtx4060 slot=pcie4x8     # one line per card, any number; or gpu=custom vram=8G bw=272 fp32=15.1 link=pcie4x8
+gpu=rtx3060 in_use=2G       # in_use: memory something else holds on that card (a display, another process)
 ```
 
 [parts.txt](bench-data/hardware-sim/parts.txt) is data: published specifications under short names,

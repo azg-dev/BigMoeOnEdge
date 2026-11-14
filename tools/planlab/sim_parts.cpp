@@ -518,6 +518,8 @@ HardwareProfile build_hardware(const MachineParts & parts,
         const double reported = pm.gpu_reported_memory.value > 0.0 ? pm.gpu_reported_memory.value : 1.0;
         d.memory_total = (uint64_t) ((double) g.vram * reported);
         d.memory_free = (uint64_t) ((double) d.memory_total * free_share);
+        const uint64_t in_use = parts.cards[i].in_use;
+        d.memory_free = in_use < d.memory_free ? d.memory_free - in_use : 0;
         const double bw = g.bw * k_gb;
         d.memory_bandwidth_gibs = pm.gpu_probe_bw.value * bw / k_gib;
         d.expert_gibs = layer_rate(xb, bw, pm.gpu_expert_eff, pm.gpu_expert_lat_s) / k_gib;

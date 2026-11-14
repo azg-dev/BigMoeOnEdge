@@ -103,7 +103,8 @@ struct MachineParts {
     double storage_gbs = 0.0;
     struct Card {
         GpuSpec spec;
-        double link = 0.0; // the link the card gets in that slot
+        double link = 0.0;   // the link the card gets in that slot
+        uint64_t in_use = 0; // memory something else holds on it (a display, another process)
     };
     std::vector<Card> cards;
 };

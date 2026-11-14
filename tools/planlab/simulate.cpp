@@ -273,7 +273,8 @@ bool parse_machine_spec(const std::string & text,
             if (id == "custom") c.id = "custom";
             out.parts.cpu = c;
         } else if (key == "gpu") {
-            // gpu=ID [vram=16G] [bw=GB/s] [fp32=TF] [link=pcie4x16] [slot=pcie3x16], or gpu=custom with all of them
+            // gpu=ID [vram=16G] [bw=GB/s] [fp32=TF] [link=pcie4x16] [slot=pcie3x16] [in_use=2G], or gpu=custom
+            // with all of them
             const auto it = out.catalog.gpus.find(id);
             if (it == out.catalog.gpus.end() && id != "custom") {
                 error = "line " + std::to_string(ln) + ": no gpu '" + id + "' in " + out.parts_catalog;
@@ -283,6 +284,10 @@ bool parse_machine_spec(const std::string & text,
             card.spec = it != out.catalog.gpus.end() ? it->second : GpuSpec{};
             if (!size_opt("vram", card.spec.vram)) {
                 error = "line " + std::to_string(ln) + ": vram wants a size";
+                return false;
+            }
+            if (!size_opt("in_use", card.in_use)) {
+                error = "line " + std::to_string(ln) + ": in_use wants a size";
                 return false;
             }
             num_opt("bw", card.spec.bw);
